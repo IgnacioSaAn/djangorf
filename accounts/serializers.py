@@ -16,7 +16,7 @@ class LoginSerializer(serializers.Serializer):
 
 
 class AccountRegisterSerializer(serializers.ModelSerializer):
-    password = serializers.CharField(write_only=True, min_length=8)
+    password = serializers.CharField(write_only=True, min_length=8, )
 
     class Meta:
         model = Account

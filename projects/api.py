@@ -6,7 +6,7 @@ from rest_framework import status
 from rest_framework.authentication import TokenAuthentication
 from rest_framework.permissions import IsAuthenticated
 from .permissions import IsOwner
-
+from .project_services.project_service import ProjectService
 class ProjectViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated, IsOwner]
     authentication_classes = [TokenAuthentication]
@@ -15,10 +15,7 @@ class ProjectViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         return Project.objects.filter(owner=self.request.user)
 
+    
     def perform_create(self, serializer):
-        serializer.save(owner=self.request.user)
-    
-
-    
-    
-
+        ProjectService.create(owner=self.request.user, data=serializer.validated_data)
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
