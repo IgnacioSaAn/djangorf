@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Project
+from .models import Project, ProjectCollaborator, Role
 from accounts.models import Account
 
 class UserSerializer(serializers.ModelSerializer):
@@ -19,3 +19,18 @@ class ProjectSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("La dificultad debe estar entre 1 y 5")
         return value
 
+class RoleSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Role
+        fields = ['id', 'name']
+
+class ProjectCollaboratorSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ProjectCollaborator
+        fields = ['id', 'project', 'collaborator', 'role', 'created_at']
+        read_only_fields = ['created_at']
+
+class RoleCreateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Role
+        fields = ['id', 'name']

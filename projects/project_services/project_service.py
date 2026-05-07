@@ -1,5 +1,5 @@
 from utils.helpers.email_helpers import send_email
-from projects.models import Project
+from projects.models import Project, ProjectCollaborator
 class ProjectService:
 
     @staticmethod
@@ -36,3 +36,10 @@ class ProjectService:
             return project
         return None
 """
+class ProjectCollaboratorService:
+    @staticmethod
+    def create(project,data):
+        project_collaborator = ProjectCollaborator.objects.create(project=project,**data)
+        if project_collaborator:
+            return project_collaborator
+        return None

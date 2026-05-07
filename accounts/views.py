@@ -80,3 +80,12 @@ def logout(request):
     return Response({
         'detail': 'Sesión cerrada correctamente.',
     })
+
+
+@api_view(['GET'])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAuthenticated])
+@extend_schema(responses={200: AccountPublicSerializer(many=True)},)
+def get_users_with_name(request, name):
+    accounts = Account.objects.filter(username__icontains=name)
+    return Response(AccountPublicSerializer(accounts, many=True).data)

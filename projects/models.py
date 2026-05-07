@@ -11,5 +11,14 @@ class Project(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     owner = models.ForeignKey(Account, on_delete=models.CASCADE)
 
+class Role(models.Model):
+    name = models.CharField(max_length=200)
+    created_at = models.DateTimeField(auto_now_add=True)
+    
+class ProjectCollaborator(models.Model):
+    project = models.ForeignKey(Project, on_delete=models.CASCADE)
+    collaborator = models.ForeignKey(Account, on_delete=models.CASCADE)
+    role = models.ForeignKey(Role, on_delete=models.CASCADE)
+    created_at = models.DateTimeField(auto_now_add=True)
 
     
